@@ -86,6 +86,7 @@ class _MathSprintGameState extends ConsumerState<MathSprintGame>
       round: round,
       totalRounds: totalRounds,
       combo: combo,
+      feedback: feedback,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

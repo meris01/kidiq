@@ -20,6 +20,7 @@ class SessionResult {
     this.chestGems = 0,
     this.streakBonusGems = 0,
     this.newSkillLevel,
+    this.goalJustReached = false,
   });
 
   final String gameId;
@@ -48,6 +49,9 @@ class SessionResult {
 
   /// Set when this session pushed the skill to a new level.
   final int? newSkillLevel;
+
+  /// True when this session crossed the daily-goal line (+15 gem bonus).
+  final bool goalJustReached;
 
   double get accuracy => totalCount == 0 ? 0 : correctCount / totalCount;
 }

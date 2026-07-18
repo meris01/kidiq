@@ -124,6 +124,7 @@ class _BossGameState extends ConsumerState<BossGame>
       round: round,
       totalRounds: totalRounds,
       combo: combo,
+      feedback: feedback,
       bossMode: true,
       child: switch (_type) {
         _BossRound.math => _buildMath(theme),

@@ -268,10 +268,13 @@ class SessionService {
     final levelAfter =
         _ref.read(playerProgressProvider).levelForSkill(skillId);
 
-    // 2. Daily stats (quests read from these).
+    // 2. Daily stats (quests read from these). Every session counts as
+    // at least one minute so goal/quest progress moves visibly.
+    final beforeMinutes = _ref.read(dailyStatsProvider).minutesPlayed;
     statsNotifier.apply((s) => s.copyWith(
           xpEarned: s.xpEarned + xp,
-          secondsPlayed: s.secondsPlayed + duration.inSeconds,
+          secondsPlayed:
+              s.secondsPlayed + math.max(60, duration.inSeconds),
           sessions: s.sessions + 1,
           perfectGames: s.perfectGames + (perfect ? 1 : 0),
           bestCombo: math.max(s.bestCombo, comboMax),
@@ -279,6 +282,15 @@ class SessionService {
               ? s.gamesPlayed
               : [...s.gamesPlayed, gameId],
         ));
+
+    // Daily goal just reached → celebration + gem bonus.
+    final goalMinutes = _ref.read(settingsProvider).dailyGoalMinutes;
+    final afterMinutes = _ref.read(dailyStatsProvider).minutesPlayed;
+    final goalJustReached =
+        beforeMinutes < goalMinutes && afterMinutes >= goalMinutes;
+    if (goalJustReached) {
+      progressNotifier.update((p) => p.copyWith(gems: p.gems + 15));
+    }
 
     // 3. Badge awards.
     final after = _ref.read(playerProgressProvider);
@@ -314,6 +326,7 @@ class SessionService {
       chestGems: chestGems,
       streakBonusGems: streakBonusGems,
       newSkillLevel: levelAfter > levelBefore ? levelAfter : null,
+      goalJustReached: goalJustReached,
     );
   }
 

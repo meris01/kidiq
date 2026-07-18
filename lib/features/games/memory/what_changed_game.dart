@@ -91,6 +91,7 @@ class _WhatChangedGameState extends ConsumerState<WhatChangedGame>
       round: round,
       totalRounds: totalRounds,
       combo: combo,
+      feedback: feedback,
       child: Column(
         children: [
           Text(

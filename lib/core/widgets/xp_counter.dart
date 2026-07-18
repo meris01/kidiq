@@ -25,7 +25,7 @@ class XpCounter extends StatelessWidget {
           TweenAnimationBuilder<int>(
             duration: const Duration(milliseconds: 500),
             curve: Curves.easeOutCubic,
-            tween: IntTween(end: xp),
+            tween: IntTween(begin: xp, end: xp),
             builder: (context, animated, _) {
               return Text(
                 '$animated XP',

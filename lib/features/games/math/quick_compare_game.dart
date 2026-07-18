@@ -97,6 +97,7 @@ class _QuickCompareGameState extends ConsumerState<QuickCompareGame>
       round: round,
       totalRounds: totalRounds,
       combo: combo,
+      feedback: feedback,
       child: Column(
         children: [
           Text('Which side is bigger?',

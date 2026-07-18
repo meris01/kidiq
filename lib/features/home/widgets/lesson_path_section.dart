@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../core/haptics.dart';
+import '../../../core/sounds.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/bouncy.dart';
 import '../../../core/widgets/lesson_node.dart';
@@ -89,6 +90,7 @@ class LessonPathSection extends StatelessWidget {
                 top: center.dy - size / 2,
                 child: PopIn(
                   delay: Duration(milliseconds: 60 * i),
+                  playOnceId: 'node-${node.globalIndex}-${node.status.name}',
                   child: node.isBoss
                       ? BossNode(status: node.status, size: size)
                       : LessonNode(
@@ -240,6 +242,7 @@ class _BossNodeState extends State<BossNode> {
       onTapDown: _tappable
           ? (_) {
               AppHaptics.light();
+              AppSounds.click();
               setState(() => _pressed = true);
             }
           : null,

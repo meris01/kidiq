@@ -100,6 +100,7 @@ class _SimonSequenceGameState extends ConsumerState<SimonSequenceGame>
       round: round,
       totalRounds: totalRounds,
       combo: combo,
+      feedback: feedback,
       child: Column(
         children: [
           Text(

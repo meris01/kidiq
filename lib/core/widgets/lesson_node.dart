@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../haptics.dart';
+import '../sounds.dart';
 import '../theme/app_theme.dart';
 
 enum LessonNodeState { completed, current, locked }
@@ -105,6 +106,7 @@ class _LessonNodeState extends State<LessonNode> {
         onTapDown: _tappable
             ? (_) {
                 AppHaptics.light();
+                AppSounds.click();
                 setState(() => _pressed = true);
               }
             : null,

@@ -83,6 +83,7 @@ class _StroopTapGameState extends ConsumerState<StroopTapGame>
       round: round,
       totalRounds: totalRounds,
       combo: combo,
+      feedback: feedback,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

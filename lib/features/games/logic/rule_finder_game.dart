@@ -109,6 +109,7 @@ class _RuleFinderGameState extends ConsumerState<RuleFinderGame>
       round: round,
       totalRounds: totalRounds,
       combo: combo,
+      feedback: feedback,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

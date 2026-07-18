@@ -37,6 +37,28 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 
+  static const _greetings = [
+    'Ready to train your brain today?',
+    "Let's make your brain sparkle! ✨",
+    'Professor Hoot is waiting for you!',
+    'A little practice makes a BIG brain!',
+    'Which game will you beat today?',
+  ];
+
+  String _subtitle(WidgetRef ref, int streak) {
+    final stats = ref.watch(dailyStatsProvider);
+    final goal = ref.watch(settingsProvider).dailyGoalMinutes;
+    if (stats.minutesPlayed >= goal) {
+      return "Daily goal done — you're a star today! ⭐";
+    }
+    if (streak >= 3) {
+      return '$streak-day streak — keep the fire burning! 🔥';
+    }
+    return _greetings[
+        DateTime.now().difference(DateTime(2026)).inDays %
+            _greetings.length];
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final progress = ref.watch(playerProgressProvider);
@@ -79,7 +101,7 @@ class HomeScreen extends ConsumerWidget {
                 Text('Hi, $name! 👋', style: theme.textTheme.headlineMedium),
                 const SizedBox(height: 4),
                 Text(
-                  'Ready to train your brain today?',
+                  _subtitle(ref, progress.streak),
                   style: theme.textTheme.bodyLarge!
                       .copyWith(color: AppColors.textSecondary),
                 ),
@@ -91,7 +113,10 @@ class HomeScreen extends ConsumerWidget {
                     WorldDoneCard(section: world),
                     const SizedBox(height: 12),
                   ] else if (world.isActive) ...[
-                    PopIn(child: WorldHeader(section: world)),
+                    PopIn(
+                      playOnceId: 'world-${world.worldIndex}',
+                      child: WorldHeader(section: world),
+                    ),
                     const SizedBox(height: 20),
                     for (final unitSection in world.units) ...[
                       UnitBanner(

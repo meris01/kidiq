@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -22,6 +23,7 @@ class GameShell extends ConsumerStatefulWidget {
     required this.totalRounds,
     required this.combo,
     required this.child,
+    this.feedback = AnswerFeedback.none,
     this.bossMode = false,
   });
 
@@ -32,13 +34,21 @@ class GameShell extends ConsumerStatefulWidget {
   final int totalRounds;
   final int combo;
   final Widget child;
+
+  /// Current round feedback — a wrong answer shakes the play area.
+  final AnswerFeedback feedback;
   final bool bossMode;
 
   @override
   ConsumerState<GameShell> createState() => _GameShellState();
 }
 
-class _GameShellState extends ConsumerState<GameShell> {
+class _GameShellState extends ConsumerState<GameShell>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _shake = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 420),
+  );
   static const _praise = {
     3: 'Great! 🎉',
     5: 'On fire! 🔥',
@@ -60,11 +70,16 @@ class _GameShellState extends ConsumerState<GameShell> {
         if (mounted) setState(() => _praiseText = null);
       });
     }
+    if (widget.feedback == AnswerFeedback.wrong &&
+        oldWidget.feedback != AnswerFeedback.wrong) {
+      _shake.forward(from: 0);
+    }
   }
 
   @override
   void dispose() {
     _praiseTimer?.cancel();
+    _shake.dispose();
     super.dispose();
   }
 
@@ -130,9 +145,19 @@ class _GameShellState extends ConsumerState<GameShell> {
             Expanded(
               child: Stack(
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.all(AppSizes.screenPadding),
-                    child: widget.child,
+                  AnimatedBuilder(
+                    animation: _shake,
+                    builder: (context, child) {
+                      final t = _shake.value;
+                      final dx =
+                          math.sin(t * math.pi * 4) * 9 * (1 - t);
+                      return Transform.translate(
+                          offset: Offset(dx, 0), child: child);
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.all(AppSizes.screenPadding),
+                      child: widget.child,
+                    ),
                   ),
                   // Floating praise banner on combo milestones.
                   Positioned(

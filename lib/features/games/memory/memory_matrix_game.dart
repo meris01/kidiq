@@ -88,6 +88,7 @@ class _MemoryMatrixGameState extends ConsumerState<MemoryMatrixGame>
       round: round,
       totalRounds: totalRounds,
       combo: combo,
+      feedback: feedback,
       child: Column(
         children: [
           Text(

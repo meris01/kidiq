@@ -85,6 +85,7 @@ class _BalanceScaleGameState extends ConsumerState<BalanceScaleGame>
       round: round,
       totalRounds: totalRounds,
       combo: combo,
+      feedback: feedback,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

@@ -145,6 +145,9 @@ class SettingsScreen extends ConsumerWidget {
                     if (picked != null) {
                       await NotificationService.scheduleDailyReminder(
                           picked.hour, picked.minute);
+                      // Instant notification so the user sees it works.
+                      await NotificationService.showConfirmation(
+                          picked.hour, picked.minute);
                       ref.read(settingsProvider.notifier).update(
                             (s) => s.copyWith(
                               reminderOn: true,
@@ -154,6 +157,14 @@ class SettingsScreen extends ConsumerWidget {
                           );
                     }
                   },
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Text(
+                    'Tip: on Xiaomi/Redmi phones, also allow "Autostart" for '
+                    'KidIQ in system settings so reminders arrive on time.',
+                    style: theme.textTheme.bodySmall,
+                  ),
                 ),
               ],
             ),

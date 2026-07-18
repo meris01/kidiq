@@ -300,6 +300,41 @@ class _SessionCompleteScreenState extends State<SessionCompleteScreen>
                     ),
                   ),
 
+                  // Daily goal reached — celebration + bonus
+                  if (result.goalJustReached) ...[
+                    const SizedBox(height: 12),
+                    PopIn(
+                      delay: const Duration(milliseconds: 600),
+                      child: Container(
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: AppColors.green.withValues(alpha: 0.12),
+                          borderRadius:
+                              BorderRadius.circular(AppSizes.cardRadius),
+                          border:
+                              Border.all(color: AppColors.green, width: 2),
+                        ),
+                        child: Row(
+                          children: [
+                            const Text('🏆', style: TextStyle(fontSize: 36)),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text('Daily goal reached!',
+                                      style: theme.textTheme.titleLarge),
+                                  Text('Bonus: +15 💎 — see you tomorrow!',
+                                      style: theme.textTheme.bodySmall),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+
                   // Badge reveal slides up
                   for (final badge in result.newBadges) ...[
                     const SizedBox(height: 12),

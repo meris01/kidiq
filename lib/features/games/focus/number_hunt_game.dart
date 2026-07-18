@@ -73,6 +73,7 @@ class _NumberHuntGameState extends ConsumerState<NumberHuntGame>
       round: round,
       totalRounds: totalRounds,
       combo: combo,
+      feedback: feedback,
       child: Column(
         children: [
           Text('Tap 1, 2, 3… in order!',

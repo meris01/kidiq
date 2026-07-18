@@ -105,6 +105,7 @@ class _ShapeSudokuGameState extends ConsumerState<ShapeSudokuGame>
       round: round,
       totalRounds: totalRounds,
       combo: combo,
+      feedback: feedback,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

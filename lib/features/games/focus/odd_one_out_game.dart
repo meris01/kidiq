@@ -78,6 +78,7 @@ class _OddOneOutGameState extends ConsumerState<OddOneOutGame>
       round: round,
       totalRounds: totalRounds,
       combo: combo,
+      feedback: feedback,
       child: Column(
         children: [
           Text('Find the odd one out!', style: theme.textTheme.headlineSmall),

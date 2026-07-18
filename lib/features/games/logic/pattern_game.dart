@@ -108,6 +108,7 @@ class _PatternGameState extends ConsumerState<PatternGame>
       round: round,
       totalRounds: totalRounds,
       combo: combo,
+      feedback: feedback,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
